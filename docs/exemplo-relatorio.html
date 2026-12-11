@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>SecLint: relatório</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+.cards{display:flex;gap:.75rem;margin:1rem 0}
+.card{flex:1;border-radius:8px;padding:.75rem;color:#fff;text-align:center}
+.card b{display:block;font-size:1.8rem}
+.critica{--c:#7b1fa2} .alta{--c:#c62828} .media{--c:#ef6c00} .baixa{--c:#0277bd}
+.card{background:var(--c)}
+.achado{border-left:5px solid var(--c);background:#f6f6f8;margin:.5rem 0;padding:.5rem 1rem;border-radius:4px}
+.sev{background:var(--c);color:#fff;border-radius:4px;padding:0 .4rem;font-size:.8rem}
+summary{cursor:pointer} summary code{float:right;color:#555}
+pre{background:#272822;color:#f8f8f2;padding:.6rem;border-radius:4px;overflow:auto}
+pre.fix{background:#1b3a1b}
+.veredito{display:flex;align-items:center;gap:1.5rem;margin:1rem 0;padding:1rem;border-radius:8px;background:#f6f6f8}
+.nota{font-size:2.6rem;font-weight:700} .nota small{font-size:1rem;color:#777}
+.selo{padding:.4rem 1rem;border-radius:999px;color:#fff;font-weight:700;letter-spacing:.05em}
+.selo.aprovado{background:#2e7d32} .selo.atencao{background:#ef6c00} .selo.reprovado{background:#c62828}
+.barra{flex:1;height:12px;background:#ddd;border-radius:6px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#2e7d32,#ef6c00,#c62828)}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1rem} td,th{border-bottom:1px solid #ddd;padding:.3rem .5rem;text-align:left}
+</style></head><body>
+<h1>SecLint: relatório de revisão segura</h1>
+<p>Alvo: <code>samples/vulneravel</code> &middot; Arquivos analisados: 5 &middot;
+Achados: 40 &middot; Gerado em 11/12/2026 02:36</p>
+<div class="veredito">
+  <div class="nota">100<small>/100</small></div>
+  <div class="barra" title="Nota de risco"><i style="width:100%"></i></div>
+  <span class="selo reprovado">REPROVADO</span>
+</div>
+<p style="color:#555;font-size:.85rem">Nota de risco = soma dos pesos (Crítica 10, Alta 7,
+Média 4, Baixa 1), limitada a 100. Reprovado: algum achado crítico ou nota &ge; 50.
+Atenção: algum achado alto ou nota &ge; 10. Aprovado: demais casos.</p>
+<div class="cards"><div class="card critica"><b>19</b><span>CRITICA</span></div><div class="card alta"><b>12</b><span>ALTA</span></div><div class="card media"><b>9</b><span>MEDIA</span></div><div class="card baixa"><b>0</b><span>BAIXA</span></div></div>
+<h2>Por categoria OWASP Top 10 (2021)</h2>
+<table><tr><th>Categoria</th><th>Achados</th></tr><tr><td>A01:2021 Broken Access Control</td><td>3</td></tr><tr><td>A02:2021 Cryptographic Failures</td><td>9</td></tr><tr><td>A03:2021 Injection</td><td>15</td></tr><tr><td>A05:2021 Security Misconfiguration</td><td>4</td></tr><tr><td>A07:2021 Identification and Authentication Failures</td><td>9</td></tr></table>
+<h2>Achados</h2>
+
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/app_flask.py:11</code></summary>
+  <pre>app.secret_key = &quot;min************&quot;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/app_flask.py:12</code></summary>
+  <pre>API_KEY = &quot;sk_************&quot;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/app_flask.py:13</code></summary>
+  <pre>DB_PASSWORD = &quot;adm*******&quot;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/app_flask.py:26</code></summary>
+  <pre>cur.execute(f&quot;SELECT id, senha FROM usuarios WHERE login = &#x27;{usuario}&#x27;&quot;)</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/app_flask.py:38</code></summary>
+  <pre>cur.execute(&quot;INSERT INTO usuarios (login, senha) VALUES (&#x27;&quot; + request.form[&quot;usuario&quot;] + &quot;&#x27;, &#x27;&quot; + senha_hash + &quot;&#x27;)&quot;)</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/app_flask.py:52</code></summary>
+  <pre>db().execute(&quot;DELETE FROM usuarios WHERE id = %s&quot; % uid)</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL06</b> Execução de comando ou código dinâmico
+    <code>samples/vulneravel/app_flask.py:60</code></summary>
+  <pre>os.system(&quot;ping -c 1 &quot; + host)</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-78 / CWE-95</p>
+  <p><b>Problema:</b> O código executa comandos do sistema operacional via shell ou avalia código dinamicamente. Com entrada do usuário, isso permite execução remota de comandos (RCE).</p>
+  <p><b>Como corrigir:</b> Evite eval/exec. Para comandos, use subprocess.run([...]) com lista de argumentos e shell=False (Node: execFile/spawn), e valide a entrada com lista de valores permitidos (allowlist).</p>
+  <pre class="fix">subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, host], shell=False, check=True)</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL06</b> Execução de comando ou código dinâmico
+    <code>samples/vulneravel/app_flask.py:66</code></summary>
+  <pre>return str(eval(request.args.get(&quot;expr&quot;, &quot;1+1&quot;)))</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-78 / CWE-95</p>
+  <p><b>Problema:</b> O código executa comandos do sistema operacional via shell ou avalia código dinamicamente. Com entrada do usuário, isso permite execução remota de comandos (RCE).</p>
+  <p><b>Como corrigir:</b> Evite eval/exec. Para comandos, use subprocess.run([...]) com lista de argumentos e shell=False (Node: execFile/spawn), e valide a entrada com lista de valores permitidos (allowlist).</p>
+  <pre class="fix">subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, host], shell=False, check=True)</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL06</b> Execução de comando ou código dinâmico
+    <code>samples/vulneravel/comentarios.js:11</code></summary>
+  <pre>const filtro = new Function(&quot;item&quot;, &quot;return &quot; + params.get(&quot;filtro&quot;));</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-78 / CWE-95</p>
+  <p><b>Problema:</b> O código executa comandos do sistema operacional via shell ou avalia código dinamicamente. Com entrada do usuário, isso permite execução remota de comandos (RCE).</p>
+  <p><b>Como corrigir:</b> Evite eval/exec. Para comandos, use subprocess.run([...]) com lista de argumentos e shell=False (Node: execFile/spawn), e valide a entrada com lista de valores permitidos (allowlist).</p>
+  <pre class="fix">subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, host], shell=False, check=True)</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/config.yml:6</code></summary>
+  <pre>password: &quot;Pr0**********&quot;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/config.yml:8</code></summary>
+  <pre>api_key: &quot;SG.************&quot;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/server.js:11</code></summary>
+  <pre>const JWT_SECRET = &quot;jwt************&quot;;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/server.js:12</code></summary>
+  <pre>const db = mysql.createConnection({ host: &quot;db.*******&quot;, user: &quot;roo*&quot;, password: &quot;Roo*******&quot; });</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/server.js:13</code></summary>
+  <pre>const AWS_ACCESS_KEY_ID = &quot;AKI************&quot;;</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/server.js:16</code></summary>
+  <pre>const q = `SELECT * FROM produtos WHERE nome LIKE &#x27;%${req.query.nome}%&#x27;`;</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/server.js:22</code></summary>
+  <pre>db.query(&quot;SELECT * FROM users WHERE email = &#x27;&quot; + req.body.email + &quot;&#x27;&quot;, (err, rows) =&gt; {</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL06</b> Execução de comando ou código dinâmico
+    <code>samples/vulneravel/server.js:28</code></summary>
+  <pre>exec(`tar czf /tmp/backup.tgz ${req.query.dir}`, () =&gt; res.send(&quot;ok&quot;));</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-78 / CWE-95</p>
+  <p><b>Problema:</b> O código executa comandos do sistema operacional via shell ou avalia código dinamicamente. Com entrada do usuário, isso permite execução remota de comandos (RCE).</p>
+  <p><b>Como corrigir:</b> Evite eval/exec. Para comandos, use subprocess.run([...]) com lista de argumentos e shell=False (Node: execFile/spawn), e valide a entrada com lista de valores permitidos (allowlist).</p>
+  <pre class="fix">subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, host], shell=False, check=True)</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL03</b> SQL Injection por concatenação de consulta
+    <code>samples/vulneravel/server.js:32</code></summary>
+  <pre>db.query(&quot;DELETE FROM users WHERE id = &quot; + req.params.id);</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-89</p>
+  <p><b>Problema:</b> A consulta SQL é montada concatenando/interpolando valores. Se algum valor vier do usuário, ele pode alterar a lógica da consulta (ex.: &#x27; OR &#x27;1&#x27;=&#x27;1).</p>
+  <p><b>Como corrigir:</b> Use consultas parametrizadas (prepared statements) ou um ORM; nunca concatene entrada do usuário em SQL. Valide tipos (ex.: id numérico).</p>
+  <pre class="fix">cursor.execute(&quot;SELECT * FROM users WHERE id = ?&quot;, (user_id,))</pre>
+</details>
+<details class="achado critica">
+  <summary><span class="sev">CRITICA</span> <b>SL01</b> Segredo hardcoded no código
+    <code>samples/vulneravel/server.js:36</code></summary>
+  <pre>app.use(require(&quot;exp************&quot;)({ secret: &quot;s3s***********&quot;, cookie: { httpOnly: false, secure: false } }));</pre>
+  <p><b>OWASP Top 10:</b> A07:2021 Identification and Authentication Failures &middot; <b>CWE:</b> CWE-798</p>
+  <p><b>Problema:</b> Credenciais, chaves de API ou tokens escritos diretamente no código ficam expostos a qualquer pessoa com acesso ao repositório (e ao histórico do git).</p>
+  <p><b>Como corrigir:</b> Remova o valor do código, revogue/rotacione a credencial exposta e leia o segredo de variável de ambiente ou cofre de segredos (Vault, AWS Secrets Manager). Adicione arquivos .env ao .gitignore.</p>
+  <pre class="fix">API_KEY = os.environ[&quot;API_KEY&quot;]   # JS: process.env.API_KEY</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL02</b> Senha em texto puro ou hash fraco
+    <code>samples/vulneravel/app_flask.py:29</code></summary>
+  <pre>if row and row[1] == senha:</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-256 / CWE-916</p>
+  <p><b>Problema:</b> Comparar a senha diretamente com o valor armazenado indica que ela é guardada em texto puro. MD5/SHA-1 são rápidos demais e permitem ataques de força bruta e rainbow tables.</p>
+  <p><b>Como corrigir:</b> Armazene apenas o hash da senha com um algoritmo lento e com salt (bcrypt, scrypt ou Argon2) e use a função de verificação da biblioteca, que também faz comparação em tempo constante.</p>
+  <pre class="fix">bcrypt.checkpw(senha.encode(), usuario.senha_hash)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL02</b> Senha em texto puro ou hash fraco
+    <code>samples/vulneravel/app_flask.py:36</code></summary>
+  <pre>senha_hash = hashlib.md5(request.form[&quot;senha&quot;].encode()).hexdigest()</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-256 / CWE-916</p>
+  <p><b>Problema:</b> Comparar a senha diretamente com o valor armazenado indica que ela é guardada em texto puro. MD5/SHA-1 são rápidos demais e permitem ataques de força bruta e rainbow tables.</p>
+  <p><b>Como corrigir:</b> Armazene apenas o hash da senha com um algoritmo lento e com salt (bcrypt, scrypt ou Argon2) e use a função de verificação da biblioteca, que também faz comparação em tempo constante.</p>
+  <pre class="fix">bcrypt.checkpw(senha.encode(), usuario.senha_hash)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL04</b> Renderização vulnerável a XSS
+    <code>samples/vulneravel/app_flask.py:46</code></summary>
+  <pre>return render_template_string(&quot;&lt;h2&gt;Resultados para &quot; + termo + &quot;&lt;/h2&gt;&quot;)</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-79</p>
+  <p><b>Problema:</b> Conteúdo é inserido na página como HTML sem escape. Se contiver dados do usuário, um atacante pode injetar &lt;script&gt; e roubar sessão ou agir em nome da vítima.</p>
+  <p><b>Como corrigir:</b> Use APIs que tratam o dado como texto (textContent, innerText), mantenha o auto-escape do template ligado e, se HTML for necessário, sanitize com DOMPurify/bleach. Adicione Content-Security-Policy como defesa em profundidade.</p>
+  <pre class="fix">elemento.textContent = comentario;   // em vez de innerHTML</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL05</b> Rota sensível sem autenticação/autorização
+    <code>samples/vulneravel/app_flask.py:49</code></summary>
+  <pre>@app.route(&quot;/admin/usuarios/delete/&lt;int:uid&gt;&quot;, methods=[&quot;POST&quot;])</pre>
+  <p><b>OWASP Top 10:</b> A01:2021 Broken Access Control &middot; <b>CWE:</b> CWE-306 / CWE-862</p>
+  <p><b>Problema:</b> Uma rota com nome sensível (admin, delete, users, config, export...) não tem decorator ou middleware de autenticação visível. Qualquer pessoa que descobrir o endpoint pode acessá-lo.</p>
+  <p><b>Como corrigir:</b> Proteja a rota com autenticação (@login_required, middleware de JWT) e verifique a autorização (papel/dono do recurso) no servidor. Aplique negação por padrão (fail-safe defaults).</p>
+  <pre class="fix">@app.route(&#x27;/admin&#x27;)
+@login_required
+@roles_required(&#x27;admin&#x27;)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL04</b> Renderização vulnerável a XSS
+    <code>samples/vulneravel/comentarios.js:7</code></summary>
+  <pre>div.innerHTML += `&lt;p&gt;&lt;b&gt;${c.autor}&lt;/b&gt;: ${c.texto}&lt;/p&gt;`;</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-79</p>
+  <p><b>Problema:</b> Conteúdo é inserido na página como HTML sem escape. Se contiver dados do usuário, um atacante pode injetar &lt;script&gt; e roubar sessão ou agir em nome da vítima.</p>
+  <p><b>Como corrigir:</b> Use APIs que tratam o dado como texto (textContent, innerText), mantenha o auto-escape do template ligado e, se HTML for necessário, sanitize com DOMPurify/bleach. Adicione Content-Security-Policy como defesa em profundidade.</p>
+  <pre class="fix">elemento.textContent = comentario;   // em vez de innerHTML</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL04</b> Renderização vulnerável a XSS
+    <code>samples/vulneravel/comentarios.js:10</code></summary>
+  <pre>document.write(&quot;Bem-vindo, &quot; + params.get(&quot;nome&quot;));</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-79</p>
+  <p><b>Problema:</b> Conteúdo é inserido na página como HTML sem escape. Se contiver dados do usuário, um atacante pode injetar &lt;script&gt; e roubar sessão ou agir em nome da vítima.</p>
+  <p><b>Como corrigir:</b> Use APIs que tratam o dado como texto (textContent, innerText), mantenha o auto-escape do template ligado e, se HTML for necessário, sanitize com DOMPurify/bleach. Adicione Content-Security-Policy como defesa em profundidade.</p>
+  <pre class="fix">elemento.textContent = comentario;   // em vez de innerHTML</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL04</b> Renderização vulnerável a XSS
+    <code>samples/vulneravel/perfil.html:3</code></summary>
+  <pre>&lt;div class=&quot;bio&quot;&gt;{{ usuario.bio | safe }}&lt;/div&gt;</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-79</p>
+  <p><b>Problema:</b> Conteúdo é inserido na página como HTML sem escape. Se contiver dados do usuário, um atacante pode injetar &lt;script&gt; e roubar sessão ou agir em nome da vítima.</p>
+  <p><b>Como corrigir:</b> Use APIs que tratam o dado como texto (textContent, innerText), mantenha o auto-escape do template ligado e, se HTML for necessário, sanitize com DOMPurify/bleach. Adicione Content-Security-Policy como defesa em profundidade.</p>
+  <pre class="fix">elemento.textContent = comentario;   // em vez de innerHTML</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL04</b> Renderização vulnerável a XSS
+    <code>samples/vulneravel/perfil.html:4</code></summary>
+  <pre>&lt;div id=&quot;app&quot;&gt;&lt;span v-html=&quot;mensagem&quot;&gt;&lt;/span&gt;&lt;/div&gt;</pre>
+  <p><b>OWASP Top 10:</b> A03:2021 Injection &middot; <b>CWE:</b> CWE-79</p>
+  <p><b>Problema:</b> Conteúdo é inserido na página como HTML sem escape. Se contiver dados do usuário, um atacante pode injetar &lt;script&gt; e roubar sessão ou agir em nome da vítima.</p>
+  <p><b>Como corrigir:</b> Use APIs que tratam o dado como texto (textContent, innerText), mantenha o auto-escape do template ligado e, se HTML for necessário, sanitize com DOMPurify/bleach. Adicione Content-Security-Policy como defesa em profundidade.</p>
+  <pre class="fix">elemento.textContent = comentario;   // em vez de innerHTML</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL02</b> Senha em texto puro ou hash fraco
+    <code>samples/vulneravel/server.js:21</code></summary>
+  <pre>const hash = crypto.createHash(&quot;md5&quot;).update(req.body.senha).digest(&quot;hex&quot;);</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-256 / CWE-916</p>
+  <p><b>Problema:</b> Comparar a senha diretamente com o valor armazenado indica que ela é guardada em texto puro. MD5/SHA-1 são rápidos demais e permitem ataques de força bruta e rainbow tables.</p>
+  <p><b>Como corrigir:</b> Armazene apenas o hash da senha com um algoritmo lento e com salt (bcrypt, scrypt ou Argon2) e use a função de verificação da biblioteca, que também faz comparação em tempo constante.</p>
+  <pre class="fix">bcrypt.checkpw(senha.encode(), usuario.senha_hash)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL02</b> Senha em texto puro ou hash fraco
+    <code>samples/vulneravel/server.js:23</code></summary>
+  <pre>if (rows[0] &amp;&amp; rows[0].password === req.body.password) res.send(&quot;ok&quot;);</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-256 / CWE-916</p>
+  <p><b>Problema:</b> Comparar a senha diretamente com o valor armazenado indica que ela é guardada em texto puro. MD5/SHA-1 são rápidos demais e permitem ataques de força bruta e rainbow tables.</p>
+  <p><b>Como corrigir:</b> Armazene apenas o hash da senha com um algoritmo lento e com salt (bcrypt, scrypt ou Argon2) e use a função de verificação da biblioteca, que também faz comparação em tempo constante.</p>
+  <pre class="fix">bcrypt.checkpw(senha.encode(), usuario.senha_hash)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL05</b> Rota sensível sem autenticação/autorização
+    <code>samples/vulneravel/server.js:27</code></summary>
+  <pre>app.get(&quot;/admin/export&quot;, (req, res) =&gt; {</pre>
+  <p><b>OWASP Top 10:</b> A01:2021 Broken Access Control &middot; <b>CWE:</b> CWE-306 / CWE-862</p>
+  <p><b>Problema:</b> Uma rota com nome sensível (admin, delete, users, config, export...) não tem decorator ou middleware de autenticação visível. Qualquer pessoa que descobrir o endpoint pode acessá-lo.</p>
+  <p><b>Como corrigir:</b> Proteja a rota com autenticação (@login_required, middleware de JWT) e verifique a autorização (papel/dono do recurso) no servidor. Aplique negação por padrão (fail-safe defaults).</p>
+  <pre class="fix">@app.route(&#x27;/admin&#x27;)
+@login_required
+@roles_required(&#x27;admin&#x27;)</pre>
+</details>
+<details class="achado alta">
+  <summary><span class="sev">ALTA</span> <b>SL05</b> Rota sensível sem autenticação/autorização
+    <code>samples/vulneravel/server.js:31</code></summary>
+  <pre>app.delete(&quot;/users/:id&quot;, (req, res) =&gt; {</pre>
+  <p><b>OWASP Top 10:</b> A01:2021 Broken Access Control &middot; <b>CWE:</b> CWE-306 / CWE-862</p>
+  <p><b>Problema:</b> Uma rota com nome sensível (admin, delete, users, config, export...) não tem decorator ou middleware de autenticação visível. Qualquer pessoa que descobrir o endpoint pode acessá-lo.</p>
+  <p><b>Como corrigir:</b> Proteja a rota com autenticação (@login_required, middleware de JWT) e verifique a autorização (papel/dono do recurso) no servidor. Aplique negação por padrão (fail-safe defaults).</p>
+  <pre class="fix">@app.route(&#x27;/admin&#x27;)
+@login_required
+@roles_required(&#x27;admin&#x27;)</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL08</b> Comunicação insegura ou serviço exposto
+    <code>samples/vulneravel/app_flask.py:71</code></summary>
+  <pre>requests.get(&quot;https://api.cotacoes.exemplo.com/v1&quot;, verify=False)</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-295 / CWE-319</p>
+  <p><b>Problema:</b> Desativar a verificação de certificado TLS ou usar HTTP sem criptografia permite ataques man-in-the-middle. Escutar em 0.0.0.0 expõe o serviço em todas as interfaces de rede, aumentando a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Use HTTPS com verificação de certificado ligada. Escute apenas na interface necessária (127.0.0.1 em dev) e exponha o serviço via proxy reverso com TLS e firewall.</p>
+  <pre class="fix">requests.get(&quot;https://api.exemplo.com&quot;, timeout=5)  # verify=True é o padrão</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL08</b> Comunicação insegura ou serviço exposto
+    <code>samples/vulneravel/app_flask.py:72</code></summary>
+  <pre>return requests.get(&quot;http://api.parceiro.exemplo.com/estoque&quot;)</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-295 / CWE-319</p>
+  <p><b>Problema:</b> Desativar a verificação de certificado TLS ou usar HTTP sem criptografia permite ataques man-in-the-middle. Escutar em 0.0.0.0 expõe o serviço em todas as interfaces de rede, aumentando a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Use HTTPS com verificação de certificado ligada. Escute apenas na interface necessária (127.0.0.1 em dev) e exponha o serviço via proxy reverso com TLS e firewall.</p>
+  <pre class="fix">requests.get(&quot;https://api.exemplo.com&quot;, timeout=5)  # verify=True é o padrão</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL07</b> Configuração insegura (debug, CORS, cookies)
+    <code>samples/vulneravel/app_flask.py:76</code></summary>
+  <pre>app.run(host=&quot;0.0.0.0&quot;, port=5000, debug=True)</pre>
+  <p><b>OWASP Top 10:</b> A05:2021 Security Misconfiguration &middot; <b>CWE:</b> CWE-489 / CWE-942 / CWE-614</p>
+  <p><b>Problema:</b> Modo debug ligado expõe stack traces e, no Flask/Werkzeug, até um console interativo. CORS liberado para &#x27;*&#x27; e cookies sem Secure/HttpOnly ampliam a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Desligue debug em produção (via variável de ambiente), restrinja CORS às origens confiáveis e marque cookies de sessão com Secure, HttpOnly e SameSite.</p>
+  <pre class="fix">app.run(debug=os.getenv(&quot;FLASK_DEBUG&quot;) == &quot;1&quot;)</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL08</b> Comunicação insegura ou serviço exposto
+    <code>samples/vulneravel/app_flask.py:76</code></summary>
+  <pre>app.run(host=&quot;0.0.0.0&quot;, port=5000, debug=True)</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-295 / CWE-319</p>
+  <p><b>Problema:</b> Desativar a verificação de certificado TLS ou usar HTTP sem criptografia permite ataques man-in-the-middle. Escutar em 0.0.0.0 expõe o serviço em todas as interfaces de rede, aumentando a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Use HTTPS com verificação de certificado ligada. Escute apenas na interface necessária (127.0.0.1 em dev) e exponha o serviço via proxy reverso com TLS e firewall.</p>
+  <pre class="fix">requests.get(&quot;https://api.exemplo.com&quot;, timeout=5)  # verify=True é o padrão</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL07</b> Configuração insegura (debug, CORS, cookies)
+    <code>samples/vulneravel/config.yml:3</code></summary>
+  <pre>debug: true</pre>
+  <p><b>OWASP Top 10:</b> A05:2021 Security Misconfiguration &middot; <b>CWE:</b> CWE-489 / CWE-942 / CWE-614</p>
+  <p><b>Problema:</b> Modo debug ligado expõe stack traces e, no Flask/Werkzeug, até um console interativo. CORS liberado para &#x27;*&#x27; e cookies sem Secure/HttpOnly ampliam a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Desligue debug em produção (via variável de ambiente), restrinja CORS às origens confiáveis e marque cookies de sessão com Secure, HttpOnly e SameSite.</p>
+  <pre class="fix">app.run(debug=os.getenv(&quot;FLASK_DEBUG&quot;) == &quot;1&quot;)</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL07</b> Configuração insegura (debug, CORS, cookies)
+    <code>samples/vulneravel/server.js:9</code></summary>
+  <pre>app.use(cors({ origin: &quot;*&quot; }));</pre>
+  <p><b>OWASP Top 10:</b> A05:2021 Security Misconfiguration &middot; <b>CWE:</b> CWE-489 / CWE-942 / CWE-614</p>
+  <p><b>Problema:</b> Modo debug ligado expõe stack traces e, no Flask/Werkzeug, até um console interativo. CORS liberado para &#x27;*&#x27; e cookies sem Secure/HttpOnly ampliam a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Desligue debug em produção (via variável de ambiente), restrinja CORS às origens confiáveis e marque cookies de sessão com Secure, HttpOnly e SameSite.</p>
+  <pre class="fix">app.run(debug=os.getenv(&quot;FLASK_DEBUG&quot;) == &quot;1&quot;)</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL07</b> Configuração insegura (debug, CORS, cookies)
+    <code>samples/vulneravel/server.js:36</code></summary>
+  <pre>app.use(require(&quot;express-session&quot;)({ secret: &quot;s3ss10n-s3cr3t&quot;, cookie: { httpOnly: false, secure: false } }));</pre>
+  <p><b>OWASP Top 10:</b> A05:2021 Security Misconfiguration &middot; <b>CWE:</b> CWE-489 / CWE-942 / CWE-614</p>
+  <p><b>Problema:</b> Modo debug ligado expõe stack traces e, no Flask/Werkzeug, até um console interativo. CORS liberado para &#x27;*&#x27; e cookies sem Secure/HttpOnly ampliam a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Desligue debug em produção (via variável de ambiente), restrinja CORS às origens confiáveis e marque cookies de sessão com Secure, HttpOnly e SameSite.</p>
+  <pre class="fix">app.run(debug=os.getenv(&quot;FLASK_DEBUG&quot;) == &quot;1&quot;)</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL08</b> Comunicação insegura ou serviço exposto
+    <code>samples/vulneravel/server.js:38</code></summary>
+  <pre>process.env.NODE_TLS_REJECT_UNAUTHORIZED = &quot;0&quot;;</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-295 / CWE-319</p>
+  <p><b>Problema:</b> Desativar a verificação de certificado TLS ou usar HTTP sem criptografia permite ataques man-in-the-middle. Escutar em 0.0.0.0 expõe o serviço em todas as interfaces de rede, aumentando a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Use HTTPS com verificação de certificado ligada. Escute apenas na interface necessária (127.0.0.1 em dev) e exponha o serviço via proxy reverso com TLS e firewall.</p>
+  <pre class="fix">requests.get(&quot;https://api.exemplo.com&quot;, timeout=5)  # verify=True é o padrão</pre>
+</details>
+<details class="achado media">
+  <summary><span class="sev">MEDIA</span> <b>SL08</b> Comunicação insegura ou serviço exposto
+    <code>samples/vulneravel/server.js:39</code></summary>
+  <pre>app.listen(3000, &quot;0.0.0.0&quot;);</pre>
+  <p><b>OWASP Top 10:</b> A02:2021 Cryptographic Failures &middot; <b>CWE:</b> CWE-295 / CWE-319</p>
+  <p><b>Problema:</b> Desativar a verificação de certificado TLS ou usar HTTP sem criptografia permite ataques man-in-the-middle. Escutar em 0.0.0.0 expõe o serviço em todas as interfaces de rede, aumentando a superfície de ataque.</p>
+  <p><b>Como corrigir:</b> Use HTTPS com verificação de certificado ligada. Escute apenas na interface necessária (127.0.0.1 em dev) e exponha o serviço via proxy reverso com TLS e firewall.</p>
+  <pre class="fix">requests.get(&quot;https://api.exemplo.com&quot;, timeout=5)  # verify=True é o padrão</pre>
+</details>
+<p style="color:#777;font-size:.85rem">Análise por regras simples (regex). Pode haver falsos
+positivos e falsos negativos: os achados são um ponto de partida para revisão humana.</p>
+</body></html>

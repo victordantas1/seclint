@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecLint: revisão de código seguro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>SecLint</h1>
+    <p>Revisão inicial de código seguro por regras simples (OWASP Top 10 + CWE)</p>
+  </header>
+
+  <main>
+    <section class="entrada">
+      <div class="barra">
+        <label>Exemplo:
+          <select id="exemplos"><option value="">(escolha um exemplo)</option></select>
+        </label>
+        <label>Arquivo: <input type="file" id="arquivo"
+          accept=".py,.js,.jsx,.ts,.tsx,.html,.ejs,.hbs,.vue,.env,.yml,.yaml,.json"></label>
+        <label>Nome: <input type="text" id="nome" value="trecho.py" size="18"></label>
+      </div>
+      <textarea id="codigo" spellcheck="false" placeholder="Cole o código aqui..."></textarea>
+      <button id="analisar">Analisar</button>
+      <span id="status"></span>
+    </section>
+
+    <section id="resultado" hidden>
+      <div id="cards" class="cards"></div>
+      <p id="score"></p>
+      <div id="achados"></div>
+    </section>
+  </main>
+
+  <template id="tpl-achado">
+    <details class="achado">
+      <summary><span class="sev"></span> <b class="regra"></b> <span class="titulo"></span>
+        <code class="local"></code></summary>
+      <pre class="trecho"></pre>
+      <p><b>OWASP Top 10 / CWE:</b> <span class="owasp"></span></p>
+      <p><b>Problema:</b> <span class="descricao"></span></p>
+      <p><b>Como corrigir:</b> <span class="recomendacao"></span></p>
+      <pre class="fix"></pre>
+    </details>
+  </template>
+</body>
+</html>

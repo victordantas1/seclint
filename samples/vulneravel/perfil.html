@@ -1,0 +1,4 @@
+<!-- Template Jinja DELIBERADAMENTE VULNERÁVEL -->
+<h1>Perfil de {{ usuario.nome }}</h1>
+<div class="bio">{{ usuario.bio | safe }}</div>
+<div id="app"><span v-html="mensagem"></span></div>

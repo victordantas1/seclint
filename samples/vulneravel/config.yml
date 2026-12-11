@@ -1,0 +1,8 @@
+# Configuração DELIBERADAMENTE VULNERÁVEL
+app:
+  debug: true
+database:
+  host: db.interno
+  password: "Pr0ducao!2024"
+smtp:
+  api_key: "SG.fake-key-abc123def456"
